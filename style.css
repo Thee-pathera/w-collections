@@ -1,19 +1,23 @@
 :root{
-  --bg:#050b14;
-  --bg-deep:#0b1628;
-  --bg-glow:#112033;
-  --surface:rgba(15,25,37,.72);
-  --surface-strong:rgba(19,31,46,.88);
-  --surface-soft:rgba(23,38,53,.78);
-  --text:#edf4ff;
-  --muted:#a9b9d1;
-  --line:rgba(240,211,138,.28);
-  --accent:#ebc977;
-  --accent-strong:#fff5c7;
-  --accent-deep:#8d651b;
-  --accent-soft:rgba(235,201,119,.12);
+  --bg:#ffffff;
+  --bg-deep:#f6f8fc;
+  --bg-glow:#eef3fb;
+  --surface:#ffffff;
+  --surface-strong:#ffffff;
+  --surface-soft:#f3f6fb;
+  --text:#0a1a33;
+  --muted:#566782;
+  --text-muted:#566782;
+  --line:rgba(21,88,214,.16);
+  --blue:#1558d6;
+  --blue-strong:#0f47b0;
+  --blue-soft:rgba(21,88,214,.08);
+  --accent:#1558d6;
+  --accent-strong:#1558d6;
+  --accent-deep:#0f47b0;
+  --accent-soft:rgba(21,88,214,.08);
   --radius:24px;
-  --shadow:0 22px 56px rgba(2,6,12,.5);
+  --shadow:0 10px 30px rgba(15,40,90,.08);
   --max:1280px;
 }
 
@@ -29,28 +33,11 @@ html{
 
 body{
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:
-    radial-gradient(circle at 12% 12%, rgba(43,64,87,.9), transparent 28%),
-    radial-gradient(circle at 80% 85%, rgba(235,201,119,.18), transparent 26%),
-    radial-gradient(circle at 50% 18%, rgba(41,69,101,.45), transparent 28%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background:#ffffff;
   color:var(--text);
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
   position:relative;
-}
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  background:
-    linear-gradient(120deg, transparent 0%, rgba(255,255,255,.04) 18%, rgba(235,201,119,.05) 30%, transparent 45%, transparent 100%),
-    radial-gradient(circle at 50% 10%, rgba(235,201,119,.08), transparent 26%);
-  opacity:.9;
-  pointer-events:none;
-  z-index:0;
-  animation:luxurySweep 14s linear infinite;
 }
 
 main, header, footer, section, .container {
@@ -86,11 +73,11 @@ button{
   position:sticky;
   top:0;
   z-index:100;
-  background:linear-gradient(180deg, rgba(10,17,27,.82), rgba(10,17,27,.54));
-  backdrop-filter:blur(22px) saturate(1.2);
-  -webkit-backdrop-filter:blur(22px) saturate(1.2);
-  border-bottom:1px solid rgba(235,201,119,.16);
-  box-shadow:0 10px 30px rgba(3,7,12,.18), inset 0 1px 0 rgba(255,255,255,.08);
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px) saturate(1.2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  border-bottom:1px solid rgba(21,88,214,.12);
+  box-shadow:0 6px 20px rgba(15,40,90,.05);
 }
 
 .nav{
@@ -117,7 +104,7 @@ button{
 }
 
 .logo::first-letter{
-  color:var(--accent-strong);
+  color:var(--blue);
 }
 
 .brand-header{
@@ -148,7 +135,6 @@ button{
   height:100%;
   object-fit:contain;
   display:block;
-  filter:drop-shadow(0 0 8px rgba(235,201,119,.08));
 }
 
 .brand-wordmark{
@@ -156,8 +142,7 @@ button{
   font-weight:800;
   letter-spacing:.06em;
   text-transform:uppercase;
-  color:var(--accent-strong);
-  text-shadow:0 0 12px rgba(235,201,119,.1);
+  color:var(--blue);
   white-space:nowrap;
   line-height:.9;
   position:relative;
@@ -173,11 +158,11 @@ button{
   height:42px;
   display:grid;
   place-items:center;
-  background:linear-gradient(135deg, rgba(18,29,41,.88), rgba(11,17,27,.6));
+  background:#ffffff;
   border:1px solid var(--line);
   border-radius:50%;
   color:var(--text);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 18px rgba(5,10,17,.26);
+  box-shadow:0 6px 14px rgba(15,40,90,.08);
   transform:translateX(-0.6cm);
 }
 
@@ -203,10 +188,9 @@ button{
   font-weight:800;
   letter-spacing:.12em;
   text-transform:uppercase;
-  color:var(--accent-strong);
-  background:linear-gradient(135deg, rgba(247,228,173,.14), rgba(173,118,31,.1));
-  border:1px solid rgba(255,217,132,.38);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 0 18px rgba(216,183,106,.12);
+  color:var(--blue);
+  background:var(--blue-soft);
+  border:1px solid rgba(21,88,214,.22);
   padding:8px 12px;
   border-radius:999px;
 }
@@ -218,7 +202,6 @@ button{
   letter-spacing:-.075em;
   font-weight:850;
   color:var(--text);
-  text-shadow:0 10px 30px rgba(17,26,37,.35);
 }
 
 .hero p{
@@ -244,73 +227,44 @@ button{
   border-radius:999px;
   font-size:.9rem;
   font-weight:750;
-  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease, filter .2s ease;
+  transition:background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
   position:relative;
   overflow:hidden;
 }
 
-.btn:hover,
-.btn:focus-visible{
-  transform:translateY(-2px);
-  filter:saturate(1.08);
-}
+/* Primary buttons: solid blue, no gradient, no shimmer, no movement */
 
-.btn-primary{
-  background:linear-gradient(135deg, #fffef8 0%, #f9e7a6 12%, #f5d580 23%, #dfa547 38%, #8c5d12 56%, #f6df9d 74%, #fff5d0 100%);
-  color:#20170a;
-  border:1px solid rgba(255,255,255,.62);
-  box-shadow:0 18px 36px rgba(235,201,119,.34), inset 0 2px 1px rgba(255,255,255,.8), inset 0 -5px 10px rgba(135,93,17,.26), 0 0 18px rgba(235,201,119,.12);
-  text-shadow:0 1px 0 rgba(255,255,255,.3);
-}
-
-.btn-primary::before{
-  content:"";
-  position:absolute;
-  inset:1px;
-  border-radius:inherit;
-  background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.72) 14%, rgba(255,255,255,.16) 22%, transparent 36%, transparent 100%);
-  opacity:.95;
-  animation:goldShimmer 4.8s ease-in-out infinite;
+.btn-primary,
+a[href^="https://wa.me/"],
+a[href^="https://api.whatsapp.com/"]{
+  background:var(--blue);
+  color:#ffffff;
+  border:1px solid var(--blue);
+  box-shadow:0 8px 20px rgba(21,88,214,.22);
 }
 
 .btn-primary:hover,
-.btn-primary:focus-visible{
-  box-shadow:0 18px 36px rgba(235,201,119,.38), inset 0 2px 1px rgba(255,255,255,.8), inset 0 -4px 8px rgba(135,93,17,.3);
-}
-
-a[href^="https://wa.me/"],
-a[href^="https://api.whatsapp.com/"]{
-  background:linear-gradient(135deg, #eef8ff 0%, #bddcff 12%, #7bb8ff 24%, #2a7ae9 40%, #143f9f 58%, #6fb3ff 78%, #edf8ff 100%);
-  color:#f6fbff;
-  border:1px solid rgba(255,255,255,.62);
-  box-shadow:0 18px 36px rgba(42,122,233,.32), inset 0 2px 1px rgba(255,255,255,.8), inset 0 -5px 10px rgba(17,61,156,.26), 0 0 18px rgba(42,122,233,.12);
-  text-shadow:0 1px 0 rgba(8,28,70,.34);
-}
-
-a[href^="https://wa.me/"]::before,
-a[href^="https://api.whatsapp.com/"]::before{
-  background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.72) 14%, rgba(255,255,255,.16) 22%, transparent 36%, transparent 100%);
-  opacity:.95;
-}
-
+.btn-primary:focus-visible,
 a[href^="https://wa.me/"]:hover,
 a[href^="https://wa.me/"]:focus-visible,
 a[href^="https://api.whatsapp.com/"]:hover,
 a[href^="https://api.whatsapp.com/"]:focus-visible{
-  box-shadow:0 18px 36px rgba(42,122,233,.38), inset 0 2px 1px rgba(255,255,255,.8), inset 0 -4px 8px rgba(17,61,156,.32);
+  background:var(--blue-strong);
+  border-color:var(--blue-strong);
+  transform:none;
+  filter:none;
 }
 
 .btn-secondary{
-  background:rgba(10,16,24,.45);
-  border:1px solid rgba(235,201,119,.24);
-  color:var(--text);
-  backdrop-filter:blur(12px);
+  background:#ffffff;
+  border:1px solid rgba(21,88,214,.35);
+  color:var(--blue);
 }
 
 .btn-secondary:hover,
 .btn-secondary:focus-visible{
-  border-color:rgba(235,201,119,.45);
-  box-shadow:0 0 18px rgba(235,201,119,.08);
+  background:var(--blue-soft);
+  border-color:var(--blue);
 }
 
 /* HERO IMAGE */
@@ -318,19 +272,11 @@ a[href^="https://api.whatsapp.com/"]:focus-visible{
 .hero-media{
   overflow:hidden;
   border-radius:var(--radius);
-  background:linear-gradient(135deg, rgba(18,28,40,.8), rgba(8,12,18,.52));
+  background:var(--surface-soft);
   min-height:360px;
-  border:1px solid rgba(235,201,119,.22);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
+  border:1px solid rgba(21,88,214,.12);
+  box-shadow:var(--shadow);
   position:relative;
-}
-
-.hero-media::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(120deg, rgba(255,255,255,.18), transparent 20%, transparent 62%, rgba(235,201,119,.12));
-  pointer-events:none;
 }
 
 .hero-media img{
@@ -338,7 +284,6 @@ a[href^="https://api.whatsapp.com/"]:focus-visible{
   height:100%;
   min-height:360px;
   object-fit:cover;
-  filter:saturate(1.08) contrast(1.08);
 }
 
 /* SECTIONS */
@@ -364,88 +309,18 @@ a[href^="https://api.whatsapp.com/"]:focus-visible{
 .section-heading a{
   font-size:.82rem;
   font-weight:750;
-  color:var(--accent-strong);
-}
-
-/* CATEGORY CARDS */
-
-.category-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.category-card{
-  position:relative;
-  min-height:190px;
-  overflow:hidden;
-  border-radius:20px;
-  background:linear-gradient(135deg, rgba(14,24,34,.78), rgba(10,17,25,.52));
-  border:1px solid rgba(235,201,119,.18);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
-  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-
-.category-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(120deg, rgba(255,255,255,.18), transparent 20%, transparent 65%, rgba(235,201,119,.14));
-  z-index:1;
-  pointer-events:none;
-}
-
-.category-card::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg, transparent 35%, rgba(7,11,16,.74) 100%);
-}
-
-.category-card:hover,
-.category-card:focus-visible{
-  transform:translateY(-3px);
-  border-color:rgba(235,201,119,.4);
-  box-shadow:0 20px 44px rgba(11,17,24,.38), inset 0 1px 0 rgba(255,255,255,.1);
-}
-
-.category-card img{
-  height:100%;
-  object-fit:cover;
-  filter:saturate(1.1) contrast(1.05);
-}
-
-.category-card span{
-  position:absolute;
-  left:12px;
-  bottom:12px;
-  z-index:1;
-  padding:8px 12px;
-  border-radius:999px;
-  background:linear-gradient(135deg, rgba(18,29,41,.8), rgba(10,15,22,.56));
-  border:1px solid rgba(255,216,124,.25);
-  color:var(--text);
-  font-size:.78rem;
-  font-weight:800;
-  backdrop-filter:blur(12px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 18px rgba(216,183,106,.08);
+  color:var(--blue);
 }
 
 /* OFFERS */
 
 .offers{
-  background:linear-gradient(135deg, rgba(11,18,28,.96), rgba(16,24,35,.86));
-  border:1px solid rgba(216,183,106,.22);
+  background:#ffffff;
+  border:1px solid rgba(21,88,214,.16);
   border-radius:28px;
   padding:28px 22px;
   box-shadow:var(--shadow);
-  color:#fff;
-}
-
-.offers .eyebrow{
-  color:var(--accent-strong);
-  background:rgba(216,183,106,.08);
-  border-color:rgba(216,183,106,.18);
+  color:var(--text);
 }
 
 .offers h2{
@@ -464,22 +339,20 @@ a[href^="https://api.whatsapp.com/"]:focus-visible{
 .countdown-item{
   padding:12px 5px;
   text-align:center;
-  border:1px solid rgba(235,201,119,.2);
+  border:1px solid rgba(21,88,214,.16);
   border-radius:14px;
-  background:linear-gradient(135deg, rgba(255,255,255,.05), rgba(15,24,34,.38));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 18px rgba(235,201,119,.06);
+  background:var(--surface-soft);
 }
 
 .countdown-item strong{
   display:block;
   font-size:1.3rem;
-  color:var(--accent-strong);
-  text-shadow:0 0 18px rgba(255,218,120,.38);
+  color:var(--blue);
 }
 
 .countdown-item span{
   font-size:.62rem;
-  color:#c0cbe0;
+  color:var(--muted);
   text-transform:uppercase;
 }
 
@@ -487,7 +360,7 @@ a[href^="https://api.whatsapp.com/"]:focus-visible{
 
 footer{
   padding:48px 0 28px;
-  border-top:1px solid rgba(216,183,106,.14);
+  border-top:1px solid rgba(21,88,214,.12);
 }
 
 .footer-grid{
@@ -517,7 +390,7 @@ footer{
 
 .footer-links a:hover,
 .footer-links a:focus-visible{
-  color:var(--accent-strong);
+  color:var(--blue);
 }
 
 .copyright{
@@ -564,14 +437,6 @@ footer{
     min-height:560px;
   }
 
-  .category-grid{
-    grid-template-columns:repeat(4,1fr);
-  }
-
-  .category-card{
-    min-height:300px;
-  }
-
   .offers{
     padding:48px;
   }
@@ -594,12 +459,12 @@ footer{
   inset:68px 12px auto;
   z-index:110;
   padding:18px;
-  background:rgba(8,13,20,.76);
+  background:rgba(255,255,255,.98);
   backdrop-filter:blur(20px);
   -webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(216,183,106,.18);
+  border:1px solid rgba(21,88,214,.16);
   border-radius:22px;
-  box-shadow:0 20px 50px rgba(0,0,0,.32);
+  box-shadow:0 20px 50px rgba(15,40,90,.16);
   display:none;
 }
 
@@ -619,8 +484,8 @@ footer{
 
 .mobile-menu a:hover,
 .mobile-menu a:focus-visible{
-  background:rgba(216,183,106,.08);
-  border:1px solid rgba(235,201,119,.2);
+  background:var(--blue-soft);
+  border:1px solid rgba(21,88,214,.2);
   transform:translateX(2px);
 }
 
@@ -630,50 +495,12 @@ footer{
   }
 }
 
-@keyframes goldShimmer {
-  0%, 100% {
-    transform:translateX(-28%) skewX(-18deg);
-    opacity:.3;
-  }
-  25% {
-    opacity:.9;
-  }
-  50% {
-    transform:translateX(40%) skewX(-18deg);
-    opacity:.65;
-  }
-  75% {
-    opacity:.9;
-  }
-}
-
-@keyframes luxurySweep {
-  0% {
-    transform:translateX(-18%) translateY(0);
-    opacity:0;
-  }
-  15% {
-    opacity:.7;
-  }
-  50% {
-    transform:translateX(8%) translateY(0);
-    opacity:.35;
-  }
-  100% {
-    transform:translateX(18%) translateY(0);
-    opacity:0;
-  }
-}
-
 /* SHOP / CATEGORY PAGES */
 
 body.theme-dark,
 body.theme-bright,
 body.kids-page{
-  background:
-    radial-gradient(circle at top left, rgba(31,52,77,.78), transparent 32%),
-    radial-gradient(circle at bottom right, rgba(216,183,106,.12), transparent 28%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background:#ffffff;
   color:var(--text);
 }
 
@@ -705,12 +532,17 @@ body.kids-page{
   list-style:none;
 }
 
+.nav-shell ul a.active{
+  color:var(--blue);
+}
+
 .nav-shell .nav-toggle{
   width:42px;
   height:42px;
   display:grid;
   place-items:center;
-  background:var(--surface);
+  background:#ffffff;
+  color:var(--text);
   border:1px solid var(--line);
   border-radius:50%;
 }
@@ -731,8 +563,8 @@ body.kids-page{
 
 .hero-inner{
   padding:26px 22px !important;
-  background:linear-gradient(135deg, rgba(14,22,32,.9), rgba(10,17,25,.72));
-  border:1px solid rgba(216,183,106,.2);
+  background:#ffffff;
+  border:1px solid rgba(21,88,214,.14);
   border-radius:var(--radius);
   box-shadow:var(--shadow);
 }
@@ -742,9 +574,9 @@ body.kids-page{
   margin-bottom:10px;
   padding:7px 11px;
   border-radius:999px;
-  background:rgba(216,183,106,.08);
-  border:1px solid rgba(216,183,106,.2);
-  color:var(--accent-strong);
+  background:var(--blue-soft);
+  border:1px solid rgba(21,88,214,.22);
+  color:var(--blue);
   font-size:.7rem;
   font-weight:800;
   text-transform:uppercase;
@@ -772,8 +604,8 @@ body.kids-page{
 
 .product-card{
   overflow:hidden;
-  background:linear-gradient(135deg, rgba(14,22,32,.9), rgba(10,17,25,.72));
-  border:1px solid rgba(216,183,106,.18);
+  background:#ffffff;
+  border:1px solid rgba(21,88,214,.14);
   border-radius:18px;
   box-shadow:var(--shadow);
 }
@@ -890,25 +722,18 @@ body.kids-page{
 
 
 /* ============================
-   GLASS UTILITY (missing since 0b853d0 — never re-added
-   after the mobile-first stylesheet rewrite)
-   Placed at end of file on purpose: same specificity as
-   .hero-inner/.product-card, so source order lets this win
-   on background/border without touching border-radius or
-   box-shadow (product-card intentionally sets box-shadow:none
-   — don't fight that).
+   GLASS UTILITY — now a clean white card with a soft
+   blue-tinted border. Kept at the end of the file on purpose
+   so it wins over .hero-inner/.product-card on background/border.
    ============================ */
 .glass{
-  background:linear-gradient(135deg, rgba(20,31,43,.78), rgba(9,14,20,.54));
-  -webkit-backdrop-filter:blur(16px) saturate(1.35);
-  backdrop-filter:blur(16px) saturate(1.35);
-  border:1px solid rgba(235,201,119,.22);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.1), 0 0 26px rgba(235,201,119,.06);
+  background:#ffffff;
+  border:1px solid rgba(21,88,214,.14);
+  box-shadow:var(--shadow);
 }
 
 /* ============================
-   ABOUT PAGE — these classes had no CSS at all, glass or
-   otherwise. Adding base structure, not just glass.
+   ABOUT PAGE
    ============================ */
 .split{
   display:grid;
@@ -927,30 +752,30 @@ body.kids-page{
   border-radius:var(--radius);
   box-shadow:var(--shadow);
   text-align:center;
-  background:linear-gradient(135deg, rgba(14,22,32,.9), rgba(10,17,25,.72));
-  border:1px solid rgba(216,183,106,.18);
+  background:#ffffff;
+  border:1px solid rgba(21,88,214,.14);
 }
-.stat-row .stat b{display:block; font-size:1.4rem; color:var(--accent-strong);}
+.stat-row .stat b{display:block; font-size:1.4rem; color:var(--blue);}
 .stat-row .stat span{color:var(--muted); font-size:.8rem;}
 .cta-band{
   padding:32px 24px;
   border-radius:var(--radius);
   box-shadow:var(--shadow);
   text-align:center;
-  background:linear-gradient(135deg, rgba(14,22,32,.9), rgba(10,17,25,.72));
-  border:1px solid rgba(216,183,106,.18);
+  background:#ffffff;
+  border:1px solid rgba(21,88,214,.14);
 }
 .cta-band h2{margin-bottom:8px; color:var(--text);}
 .cta-band p{color:var(--muted); margin-bottom:16px;}
 .footer-inner{
   padding:28px 22px;
   border-radius:var(--radius);
-  background:linear-gradient(135deg, rgba(14,22,32,.9), rgba(10,17,25,.72));
-  border:1px solid rgba(216,183,106,.18);
+  background:#ffffff;
+  border:1px solid rgba(21,88,214,.14);
 }
 
 /* ============================
-   CONTACT PAGE — same situation.
+   CONTACT PAGE
    ============================ */
 .contact-grid{
   display:grid;
@@ -965,17 +790,17 @@ body.kids-page{
 .form-row{margin-bottom:14px; display:grid; gap:6px;}
 .form-row input, .form-row textarea{
   padding:10px 12px;
-  border:1px solid rgba(216,183,106,.22);
+  border:1px solid rgba(21,88,214,.22);
   border-radius:12px;
   font:inherit;
   color:var(--text);
-  background:rgba(10,17,25,.5);
+  background:#ffffff;
 }
 .form-row input::placeholder, .form-row textarea::placeholder{color:var(--muted);}
-.map-embed{border-radius:var(--radius); overflow:hidden; height:280px; border:1px solid rgba(216,183,106,.18); box-shadow:var(--shadow);}
-.map-embed iframe{width:100%; height:100%; border:0; filter:grayscale(1) contrast(1.15) brightness(.8);}
+.map-embed{border-radius:var(--radius); overflow:hidden; height:280px; border:1px solid rgba(21,88,214,.14); box-shadow:var(--shadow);}
+.map-embed iframe{width:100%; height:100%; border:0;}
 
-/* Compact category cards */
+/* Category cards (homepage) */
 .category-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -991,18 +816,17 @@ body.kids-page{
   padding:14px 15px;
   overflow:hidden;
   text-decoration:none;
-  color:inherit;
-  border:1px solid rgba(201,162,39,.24);
+  color:var(--text);
+  border:1px solid rgba(21,88,214,.18);
   border-radius:14px;
-  background:linear-gradient(145deg,rgba(7,27,69,.96),rgba(5,18,46,.92));
-  box-shadow:0 8px 22px rgba(7,27,69,.12);
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  background:#ffffff;
+  box-shadow:0 6px 18px rgba(15,40,90,.06);
+  transition:border-color .2s ease,box-shadow .2s ease;
 }
 
 .category-card:hover{
-  transform:translateY(-2px);
-  border-color:rgba(201,162,39,.65);
-  box-shadow:0 12px 28px rgba(7,27,69,.18);
+  border-color:var(--blue);
+  box-shadow:0 10px 24px rgba(15,40,90,.1);
 }
 
 .category-card strong{
@@ -1019,7 +843,7 @@ body.kids-page{
 .category-arrow{
   margin-left:auto;
   font-size:1rem;
-  color:var(--gold,#C9A227);
+  color:var(--blue);
 }
 
 .category-card--primary{
