@@ -908,3 +908,48 @@ body.kids-page{
   font-weight:850;
   letter-spacing:.02em;
 }
+
+/* Instagram header button */
+.nav-ig{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+  margin-right:10px;
+  padding:9px 14px;
+  border-radius:999px;
+  background:#ffffff;
+  border:1px solid var(--blue);
+  color:var(--blue);
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1;
+  white-space:nowrap;
+  text-decoration:none;
+  flex-shrink:0;
+}
+.nav-ig:hover,
+.nav-ig:focus-visible{
+  background:var(--blue);
+  color:#ffffff;
+}
+.btn-ig{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+@media (max-width:520px){
+  .nav-ig{
+    width:42px;
+    height:42px;
+    padding:0;
+    justify-content:center;
+    margin-right:8px;
+  }
+  .nav-ig span{
+    display:none;
+  }
+}
+@media (min-width:900px){
+  .nav-ig{ margin-right:0; }
+}
