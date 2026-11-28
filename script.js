@@ -1,4 +1,4 @@
-const OFFER_END = "2026-08-31T23:59:59";
+const OFFER_END = "2026-12-05T13:48:00+03:00"; // 7 days from launch (Nairobi time). Edit this one line to restart the timer.
 
 function updateCountdown() {
   const end = new Date(OFFER_END).getTime();
