@@ -896,3 +896,15 @@ body.kids-page{
 .offer-note + .countdown{
   margin-top:10px;
 }
+
+.offer-deal{
+  display:inline-block;
+  margin-top:14px;
+  padding:8px 18px;
+  border-radius:999px;
+  background:var(--blue);
+  color:#fff;
+  font-size:1.3rem;
+  font-weight:850;
+  letter-spacing:.02em;
+}
