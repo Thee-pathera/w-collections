@@ -103,29 +103,21 @@ button{
   text-transform:uppercase;
 }
 
-.logo::first-letter{
-  color:var(--blue);
-}
-
 .brand-header{
   display:inline-flex;
   align-items:center;
   gap:8px;
   line-height:1;
   min-height:52px;
-  transform:translateY(-0.4cm);
 }
 
 .brand-image-box{
-  width:76px;
-  height:20px;
-  display:grid;
-  place-items:center;
+  width:58px;
+  height:40px;
+  display:block;
   border-radius:8px;
-  background:transparent;
-  border:0;
-  box-shadow:none;
-  overflow:visible;
+  background:#000;
+  overflow:hidden;
   padding:0;
   flex-shrink:0;
 }
@@ -133,20 +125,18 @@ button{
 .brand-logo{
   width:100%;
   height:100%;
-  object-fit:contain;
+  object-fit:cover;
   display:block;
 }
 
 .brand-wordmark{
-  font-size:2.4rem;
+  font-size:1.05rem;
   font-weight:800;
-  letter-spacing:.06em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--blue);
   white-space:nowrap;
-  line-height:.9;
-  position:relative;
-  top:0.4cm;
+  line-height:1;
 }
 
 .nav-links{
@@ -163,7 +153,7 @@ button{
   border-radius:50%;
   color:var(--text);
   box-shadow:0 6px 14px rgba(15,40,90,.08);
-  transform:translateX(-0.6cm);
+  flex-shrink:0;
 }
 
 /* HERO */
@@ -451,7 +441,6 @@ footer{
 .menu-btn{
   position:relative;
   z-index:120;
-  transform:translateX(-0.6cm);
 }
 
 .mobile-menu{
